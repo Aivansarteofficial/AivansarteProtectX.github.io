@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spelling Game</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    height: 100vh;
+    background: #000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  .game-container {
+    background: rgba(0,0,0,0.6);
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    color: #fff;
+  }
+  .clue {
+    font-size: 28px;
+    font-weight: bold;
+    margin-bottom: 15px;
+  }
+  input {
+    padding: 12px;
+    font-size: 20px;
+    border-radius: 10px;
+    border: none;
+    outline: none;
+    width: 300px;
+  }
+  button {
+    padding: 12px 25px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    margin-left: 10px;
+    cursor: pointer;
+    background: #06b6d4;
+    color: #000;
+    font-weight: bold;
+  }
+  video {
+    width: 100vw;
+    height: 100vh;
+    display: none;
+  }
+</style>
+</head>
+<body>
+  <div class="game-container" id="game">
+    <div class="clue">Clue: MAT_TOL_G</div>
+    <input type="text" id="answer" placeholder="CORRECT THE SPELLING">
+    <button onclick="checkAnswer()">Submit</button>
+  </div>
+
+  <video id="video" controls>
+    <source src="matotolog.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+<script>
+  const correctWord = "MATOTOLOG";
+
+  function checkAnswer() {
+    const userInput = document.getElementById('answer').value.toUpperCase().trim();
+    const video = document.getElementById('video');
+    const game = document.getElementById('game');
+    
+    if (userInput === correctWord) {
+      game.style.display = "none";   // itago yung clue at input
+      video.style.display = "block"; // ipakita video full screen
+      video.play();
+    } else {
+      alert("Mali! Subukan mo ulit.");
+      document.getElementById('answer').value = '';
+    }
+  }
+</script>
+</body>
+</html>
